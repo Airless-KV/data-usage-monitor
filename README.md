@@ -4,6 +4,7 @@
 [![Linux](https://img.shields.io/badge/Linux-AF__PACKET%20%2F%20procfs-FCC624?style=for-the-badge&logo=linux&logoColor=black)](#key-features)
 [![Storage: SQLite](https://img.shields.io/badge/Storage-SQLite%20WAL-003B57?style=for-the-badge&logo=sqlite&logoColor=white)](#key-features)
 [![Hyprland & Wayland](https://img.shields.io/badge/Hyprland-Popup%20Ready-1F2937?style=for-the-badge)](#hyprland-popup-setup)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
 
 Lightweight, low-latency **Linux** network & usage-pool monitor written in **Rust** (`ratatui` + `rusqlite` + `AF_PACKET`) with a 5-tab TUI, live `2×4` Unicode Braille throughput graphs, and a background `App → Webpage → Exact Domain` collector daemon.
 
@@ -99,6 +100,7 @@ netusage daemon
 
 ```text
 data-usage-monitor/
+├── LICENSE                                      # MIT License
 ├── Cargo.toml                                   # Rust crate manifest
 ├── Cargo.lock                                   # Locked dependency graph
 ├── install.sh                                   # Release build, binary & systemd installer
@@ -119,3 +121,9 @@ data-usage-monitor/
     ├── service.rs                               # systemd control, journalctl & /proc sampler
     └── alerts.rs                                # Optional cap/pin notify-send dispatcher
 ```
+
+---
+
+## License
+
+Licensed under the [MIT License](LICENSE).

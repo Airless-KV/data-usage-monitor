@@ -2,6 +2,7 @@
 name = "netusage"
 version = "1.0.0"
 edition = "2021"
+license = "MIT"
 description = "btop++-inspired Rust TUI network & usage pool monitor with App->Webpage->Domain tree"
 
 [[bin]]
