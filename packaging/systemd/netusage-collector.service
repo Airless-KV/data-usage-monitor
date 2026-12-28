@@ -1,0 +1,19 @@
+[Unit]
+Description=netusage Background Network & Usage Pool Collector
+After=network-online.target NetworkManager.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+RuntimeDirectory=netusage
+Environment=NETUSAGE_STATS=/run/netusage/netusage.stats.json
+ExecStart=/usr/local/bin/netusage daemon
+Restart=on-failure
+RestartSec=2
+UMask=0002
+AmbientCapabilities=CAP_NET_RAW CAP_NET_ADMIN CAP_DAC_READ_SEARCH
+CapabilityBoundingSet=CAP_NET_RAW CAP_NET_ADMIN CAP_DAC_READ_SEARCH
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

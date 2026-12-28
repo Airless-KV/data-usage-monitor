@@ -1,0 +1,10 @@
+# Floating translucent Hyprland popup rules for `netusage`
+# Add to ~/.config/hypr/hyprland.conf (or your config file)
+
+windowrulev2 = float, class:^(netusage-float)$
+windowrulev2 = size 1150 720, class:^(netusage-float)$
+windowrulev2 = center, class:^(netusage-float)$
+windowrulev2 = opacity 0.90 0.85, class:^(netusage-float)$
+
+# Toggle popup with SUPER + D
+bind = SUPER, D, exec, ~/.local/share/netusage/toggle-netusage.sh
