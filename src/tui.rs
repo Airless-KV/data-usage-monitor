@@ -2173,8 +2173,7 @@ impl TuiApp {
             ],
         };
 
-        let bg = Color::DarkGray;
-        let mut spans = vec![Span::styled(" ", Style::default().bg(bg))];
+        let mut spans = vec![Span::raw(" ")];
         let mut used = 1usize;
         let max_w = area.width as usize;
         for (k, lbl, is_nav) in pairs {
@@ -2185,13 +2184,10 @@ impl TuiApp {
             let k_col = if is_nav { Color::Yellow } else { Color::Cyan };
             spans.push(Span::styled(
                 k,
-                Style::default().fg(k_col).bg(bg).add_modifier(Modifier::BOLD),
+                Style::default().fg(k_col).add_modifier(Modifier::BOLD),
             ));
-            spans.push(Span::styled(format!(":{lbl}  "), Style::default().fg(Color::White).bg(bg)));
+            spans.push(Span::styled(format!(":{lbl}  "), Style::default()));
             used += need;
-        }
-        if used < max_w {
-            spans.push(Span::styled(" ".repeat(max_w - used), Style::default().bg(bg)));
         }
         f.render_widget(Paragraph::new(Line::from(spans)), area);
     }
@@ -2324,7 +2320,7 @@ impl TuiApp {
                         ls.map(|l| l.sni_hits).unwrap_or(0),
                         self.store.db_path
                     ),
-                    Style::default().fg(Color::DarkGray),
+                    Style::default().add_modifier(Modifier::DIM),
                 ),
             ]),
         ];
@@ -2383,7 +2379,7 @@ impl TuiApp {
                     } else {
                         String::new()
                     };
-                    spans.push(Span::styled(format!("{lbl:>9} │"), Style::default().fg(Color::DarkGray)));
+                    spans.push(Span::styled(format!("{lbl:>9} │"), Style::default().add_modifier(Modifier::DIM)));
                 }
                 spans.push(Span::styled(r.clone(), Style::default().fg(Color::Green)));
                 lines.push(Line::from(spans));
@@ -2398,7 +2394,7 @@ impl TuiApp {
                     } else {
                         String::new()
                     };
-                    spans.push(Span::styled(format!("{lbl:>9} │"), Style::default().fg(Color::DarkGray)));
+                    spans.push(Span::styled(format!("{lbl:>9} │"), Style::default().add_modifier(Modifier::DIM)));
                 }
                 spans.push(Span::styled(r.clone(), Style::default().fg(Color::Magenta)));
                 lines.push(Line::from(spans));
@@ -2417,7 +2413,7 @@ impl TuiApp {
                     } else {
                         String::new()
                     };
-                    spans.push(Span::styled(format!("{lbl:>9} │"), Style::default().fg(Color::DarkGray)));
+                    spans.push(Span::styled(format!("{lbl:>9} │"), Style::default().add_modifier(Modifier::DIM)));
                 }
                 spans.push(Span::styled(r.clone(), Style::default().fg(col)));
                 lines.push(Line::from(spans));
@@ -2432,7 +2428,7 @@ impl TuiApp {
                     format_speed(tx_bps),
                     format_speed(peak_bps)
                 ),
-                Style::default().fg(Color::DarkGray),
+                Style::default().add_modifier(Modifier::DIM),
             )));
         }
         f.render_widget(Paragraph::new(lines), inner);
@@ -2452,7 +2448,7 @@ impl TuiApp {
         if enabled.is_empty() {
             f.render_widget(
                 Paragraph::new("No enabled pools. Press [3] to create one.")
-                    .style(Style::default().fg(Color::DarkGray)),
+                    .style(Style::default().add_modifier(Modifier::DIM)),
                 inner,
             );
             return;
@@ -2492,7 +2488,7 @@ impl TuiApp {
                 let st = if s.total_bytes > 0 {
                     Style::default().fg(Color::Green)
                 } else {
-                    Style::default().fg(Color::DarkGray)
+                    Style::default().add_modifier(Modifier::DIM)
                 };
                 (line, st)
             };
@@ -2515,7 +2511,7 @@ impl TuiApp {
         let border = if focused {
             Style::default().fg(Color::Cyan).add_modifier(Modifier::BOLD)
         } else {
-            Style::default().fg(Color::DarkGray)
+            Style::default().add_modifier(Modifier::DIM)
         };
         let footer = if focused { " Focused · a:Pin  p:Unpin " } else { " w:Focus " };
         let block = Block::default()
@@ -2529,7 +2525,7 @@ impl TuiApp {
         if self.pinned_rows.is_empty() {
             f.render_widget(
                 Paragraph::new("No pinned domains. Press [a] or pin from [2] Tree.")
-                    .style(Style::default().fg(Color::DarkGray)),
+                    .style(Style::default().add_modifier(Modifier::DIM)),
                 inner,
             );
             return;
@@ -2577,7 +2573,7 @@ impl TuiApp {
             let border = if focused {
                 Style::default().fg(Color::Cyan).add_modifier(Modifier::BOLD)
             } else {
-                Style::default().fg(Color::DarkGray)
+                Style::default().add_modifier(Modifier::DIM)
             };
             let block = Block::default()
                 .title(format!(" Collector Logs [{tail}] [L:Tree] "))
@@ -2596,7 +2592,7 @@ impl TuiApp {
                 .map(|ln| {
                     Line::from(Span::styled(
                         slice_hscroll(ln, self.dash_log_hscroll, w),
-                        Style::default().fg(Color::DarkGray),
+                        Style::default(),
                     ))
                 })
                 .collect();
@@ -2611,7 +2607,7 @@ impl TuiApp {
         let border = if focused {
             Style::default().fg(Color::Cyan).add_modifier(Modifier::BOLD)
         } else {
-            Style::default().fg(Color::DarkGray)
+            Style::default().add_modifier(Modifier::DIM)
         };
         let block = Block::default()
             .title(" Live Traffic Tree Preview [2:Expand  L:Logs] ")
@@ -2623,7 +2619,7 @@ impl TuiApp {
 
         if rows.is_empty() {
             f.render_widget(
-                Paragraph::new("Waiting for network traffic...").style(Style::default().fg(Color::DarkGray)),
+                Paragraph::new("Waiting for network traffic...").style(Style::default().add_modifier(Modifier::DIM)),
                 inner,
             );
             return;
@@ -2698,7 +2694,7 @@ impl TuiApp {
         self.hitboxes.tree_list = Some(list_area);
         if rows.is_empty() {
             f.render_widget(
-                Paragraph::new("No traffic recorded in this window yet.").style(Style::default().fg(Color::DarkGray)),
+                Paragraph::new("No traffic recorded in this window yet.").style(Style::default().add_modifier(Modifier::DIM)),
                 list_area,
             );
             return;
@@ -2802,7 +2798,7 @@ impl TuiApp {
             .border_style(if p_focus {
                 Style::default().fg(Color::Cyan).add_modifier(Modifier::BOLD)
             } else {
-                Style::default().fg(Color::DarkGray)
+                Style::default().add_modifier(Modifier::DIM)
             });
         let left_inner = left_block.inner(left_area);
         f.render_widget(left_block, left_area);
@@ -2834,7 +2830,7 @@ impl TuiApp {
                     format_bytes(s.quota_bytes as f64),
                     s.cap_pct
                 );
-                let st2 = if s.enabled { pct_style(s.cap_pct) } else { Style::default().fg(Color::DarkGray) };
+                let st2 = if s.enabled { pct_style(s.cap_pct) } else { Style::default().add_modifier(Modifier::DIM) };
                 (l, st2)
             } else {
                 let bar = render_bar(s.share_pct, bar_w);
@@ -2849,7 +2845,7 @@ impl TuiApp {
                 let st2 = if s.enabled && s.total_bytes > 0 {
                     Style::default().fg(Color::Green)
                 } else {
-                    Style::default().fg(Color::DarkGray)
+                    Style::default().add_modifier(Modifier::DIM)
                 };
                 (l, st2)
             };
@@ -2858,7 +2854,7 @@ impl TuiApp {
             } else if s.enabled {
                 Style::default().add_modifier(Modifier::BOLD)
             } else {
-                Style::default().fg(Color::DarkGray)
+                Style::default().add_modifier(Modifier::DIM)
             };
             let l1_padded = if sel {
                 format!("{:<lw$}", trunc(&line1, lw))
@@ -2899,7 +2895,7 @@ impl TuiApp {
                 .border_style(if r_focus {
                     Style::default().fg(Color::Cyan).add_modifier(Modifier::BOLD)
                 } else {
-                    Style::default().fg(Color::DarkGray)
+                    Style::default().add_modifier(Modifier::DIM)
                 });
             let rinner = rblock.inner(right_area);
             f.render_widget(rblock, right_area);
@@ -2914,9 +2910,9 @@ impl TuiApp {
                     Paragraph::new(vec![
                         Line::from(Span::styled(
                             format!("No explicit rules in {sel_pool_name}."),
-                            Style::default().fg(Color::DarkGray),
+                            Style::default().add_modifier(Modifier::DIM),
                         )),
-                        Line::from(Span::styled(hint, Style::default().fg(Color::DarkGray))),
+                        Line::from(Span::styled(hint, Style::default().add_modifier(Modifier::DIM))),
                     ]),
                     rinner,
                 );
@@ -2936,7 +2932,7 @@ impl TuiApp {
                         } else if rule.custom {
                             Style::default().fg(Color::Cyan)
                         } else {
-                            Style::default().fg(Color::DarkGray)
+                            Style::default().add_modifier(Modifier::DIM)
                         };
                         let s = if sel { format!("{:<rw$}", trunc(&txt, rw)) } else { trunc(&txt, rw) };
                         Line::from(Span::styled(s, st))
@@ -2970,7 +2966,7 @@ impl TuiApp {
                 .border_style(if r_focus {
                     Style::default().fg(Color::Cyan).add_modifier(Modifier::BOLD)
                 } else {
-                    Style::default().fg(Color::DarkGray)
+                    Style::default().add_modifier(Modifier::DIM)
                 });
             let rinner = rblock.inner(right_area);
             f.render_widget(rblock, right_area);
@@ -2980,11 +2976,11 @@ impl TuiApp {
                     Paragraph::new(vec![
                         Line::from(Span::styled(
                             format!("No webpages recorded in {sel_pool_name} ({tf})."),
-                            Style::default().fg(Color::DarkGray),
+                            Style::default().add_modifier(Modifier::DIM),
                         )),
                         Line::from(Span::styled(
                             "Press [+] to add domains, [n] for Custom Pool Maker, or [v] for Rules.",
-                            Style::default().fg(Color::DarkGray),
+                            Style::default().add_modifier(Modifier::DIM),
                         )),
                     ]),
                     rinner,
@@ -3049,7 +3045,7 @@ impl TuiApp {
 
         if self.history_series.is_empty() {
             f.render_widget(
-                Paragraph::new("No history data yet.").style(Style::default().fg(Color::DarkGray)),
+                Paragraph::new("No history data yet.").style(Style::default().add_modifier(Modifier::DIM)),
                 inner,
             );
             return;
@@ -3088,7 +3084,7 @@ impl TuiApp {
             let st = if tot > 0 {
                 Style::default().fg(Color::Green)
             } else {
-                Style::default().fg(Color::DarkGray)
+                Style::default().add_modifier(Modifier::DIM)
             };
             lines.push(Line::from(Span::styled(trunc(&txt, w), st)));
         }
@@ -3171,7 +3167,7 @@ impl TuiApp {
             .map(|ln| {
                 Line::from(Span::styled(
                     slice_hscroll(ln, self.svc_log_hscroll, bw),
-                    Style::default().fg(Color::DarkGray),
+                    Style::default(),
                 ))
             })
             .collect();
@@ -3324,7 +3320,7 @@ impl TuiApp {
                 let iw = inner.width as usize;
                 if visible.is_empty() {
                     f.render_widget(
-                        Paragraph::new("No matching domains/webpages.").style(Style::default().fg(Color::DarkGray)),
+                        Paragraph::new("No matching domains/webpages.").style(Style::default().add_modifier(Modifier::DIM)),
                         inner,
                     );
                 } else {
